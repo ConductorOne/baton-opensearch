@@ -4,7 +4,7 @@
 
 `baton-opensearch` is a connector for OpenSearch built using the [Baton SDK](https://github.com/conductorone/baton-sdk). This connector syncs OpenSearch security roles and their assignments to users and groups.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -39,16 +39,14 @@ docker run --rm \
   -e BATON_ADDRESS="https://opensearch.example.com" \
   -e BATON_USERNAME="admin" \
   -e BATON_PASSWORD="example" \
-  ghcr.io/conductorone/baton-opensearch:latest \
+  public.ecr.aws/conductorone/baton-opensearch:latest \
   -f "/out/sync.c1z"
-
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```bash
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-opensearch/cmd/baton-opensearch@main
 BATON_ADDRESS="https://opensearch.example.com" BATON_USERNAME="admin" BATON_PASSWORD="example"
 
